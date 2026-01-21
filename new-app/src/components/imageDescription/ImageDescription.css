@@ -1,0 +1,24 @@
+/* .imagedescriptionsection{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap; 
+    max-width: 1000px;
+    max-height: 100px
+}
+
+.imagedescriptioncontainer{
+    display:inline-flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    margin-left: 100px;
+}
+
+.tag{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-self: center;
+}
+ */
