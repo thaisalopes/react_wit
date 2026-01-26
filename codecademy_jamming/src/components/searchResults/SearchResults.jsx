@@ -1,11 +1,11 @@
 import React from "react";
 import Tracklist from "../tracklist/Tracklist";
 
-function SearchResults() {
+function SearchResults({ searchResults }) {
   return (
     <div>
       <h2>Results</h2>
-      <Tracklist />
+      <Tracklist tracks={searchResults} />
     </div>
   );
 }

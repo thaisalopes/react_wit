@@ -1,12 +1,12 @@
 import React from "react";
-import Track from "../../track/Track";
+import Track from "../track/Track";
 
-function Tracklist() {
+function Tracklist({ tracks = [] }) {
   return (
     <div>
-      <Track />
-      <Track />
-      <Track />
+      {tracks.map((track) => (
+        <Track key={track.id} track={track} />
+      ))}
     </div>
   );
 }

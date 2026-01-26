@@ -1,12 +1,18 @@
 import React from "react";
 import Tracklist from "../tracklist/Tracklist";
 
-function Playlist() {
+function Playlist({ playlistName, playlistTracks, onNameChange }) {
   return (
     <div>
       <h2>Playlist</h2>
-      <input defaultValue="New Playlist" />
-      <Tracklist />
+
+      <input
+        value={playlistName}
+        onChange={(e) => onNameChange(e.target.value)}
+      />
+
+      <Tracklist tracks={playlistTracks} />
+
       <button>SAVE TO SPOTIFY</button>
     </div>
   );
