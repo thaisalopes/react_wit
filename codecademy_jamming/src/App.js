@@ -1,10 +1,14 @@
+// src/App.js
 import React, { useState } from "react";
 import "./App.css";
 import SearchBar from "./components/searchBar/SearchBar";
 import SearchResults from "./components/searchResults/SearchResults";
 import Playlist from "./components/playlist/Playlist";
+import Spotify from "./util/Spotify";
+
 
 function App() {
+  Spotify.getAccessToken();
   const [searchResults] = useState([
     { id: 1, name: "Blinding Lights", artist: "The Weeknd", album: "After Hours" },
     { id: 2, name: "Levitating", artist: "Dua Lipa", album: "Future Nostalgia" },
@@ -17,16 +21,32 @@ function App() {
     { id: 11, name: "Yellow", artist: "Coldplay", album: "Parachutes" },
   ]);
 
+  const addTrack = (track) => {
+    const isAlreadyInPlaylist = playlistTracks.some(
+      (savedTrack) => savedTrack.id === track.id
+    );
+    if (!isAlreadyInPlaylist) {
+      setPlaylistTracks([...playlistTracks, track]);
+    }
+  };
+
+  const removeTrack = (track) => {
+    setPlaylistTracks(
+      playlistTracks.filter((savedTrack) => savedTrack.id !== track.id)
+    );
+  };
+
   return (
     <div>
       <h1>Jammming</h1>
       <SearchBar />
       <div style={{ display: "flex", gap: "2rem", padding: "1rem" }}>
-        <SearchResults searchResults={searchResults} />
+        <SearchResults searchResults={searchResults} onAdd={addTrack} />
         <Playlist
           playlistName={playlistName}
           playlistTracks={playlistTracks}
           onNameChange={setPlaylistName}
+          onRemove={removeTrack}
         />
       </div>
     </div>
